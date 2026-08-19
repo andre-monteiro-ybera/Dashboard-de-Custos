@@ -1,0 +1,17 @@
+# Vercel
+.vercel
+
+# Variáveis de ambiente — token do n8n nunca entra no repositório
+.env
+.env.*
+!.env.example
+
+# Cópias locais com dados reais (custo, nomes, horas)
+*.local.html
+dados*.json
+*.xlsx
+
+# Sistema
+.DS_Store
+Thumbs.db
+node_modules/
