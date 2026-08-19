@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custeio · Vertical Clube 2026 — Ybera Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Foundation (kz) — neutros */
+  --n50:#FFFFFF; --n100:#FAF9FC; --n200:#ECEBF0; --n300:#E2E1E5; --n400:#C9C8CC;
+  --n500:#B0AFB2; --n600:#6C6B6E; --n700:#505052; --n800:#373738; --n900:#1E1E1F; --n950:#050505;
+  /* Club (brand pink) */
+  --club50:#FEF0F4; --club100:#FEC8D8; --club300:#FB749B; --club500:#ED1A57; --club600:#C70F43;
+  /* Feedback */
+  --gr100:#E6F6E5; --gr200:#D1EECE; --gr600:#50AE47; --gr700:#33922A;
+  --rd100:#FDE2E2; --rd200:#FCCACA; --rd500:#EA5757; --rd600:#CF3030; --rd700:#A31F1F;
+  --am50:#FFFBEB; --am100:#FEF3C7; --am200:#FDE68A; --am600:#D97706; --am700:#B45309; --am900:#78350F;
+  --bl100:#E0E9FA; --bl200:#C6D6F6; --bl600:#2C60C9; --bl700:#1F4BA3;
+  --pu100:#F3E8FF; --pu200:#E9D5FF; --pu700:#7E22CE;
+  /* Semânticos */
+  --bg:var(--n200); --surface:var(--n50); --surface-2:var(--n100); --brand-surface:var(--n900);
+  --border:var(--n300); --border-2:var(--n400);
+  --tx1:var(--n900); --tx2:var(--n700); --tx3:var(--n600); --tx-light:var(--n50);
+  /* Tipografia */
+  --title:'Syne',system-ui,sans-serif; --body:'Nunito Sans',system-ui,sans-serif;
+  /* Radius kz */
+  --r100:4px; --r200:8px; --r300:12px; --r400:16px; --rfull:9999px;
+  /* Sombra */
+  --sh-card:0 0 8px rgba(5,5,5,.08); --sh-hero:0 2px 16px rgba(5,5,5,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx1);font-family:var(--body);font-weight:400;font-size:14px;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1440px;margin:0 auto;padding:0 24px}
+.tab-num{font-variant-numeric:tabular-nums}
+
+/* ─── Topbar (brand surface) ─── */
+.topbar{background:var(--brand-surface);position:sticky;top:0;z-index:40;box-shadow:var(--sh-hero)}
+.tbar{display:flex;align-items:center;justify-content:space-between;height:60px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .mark{width:22px;height:22px;border-radius:var(--r100);
+  background:linear-gradient(135deg,var(--club500),var(--club600));flex:none}
+.logo .wm{font-family:var(--title);font-weight:700;font-size:15px;letter-spacing:.02em;
+  color:var(--tx-light);text-transform:uppercase}
+.logo .div{width:1px;height:20px;background:rgba(255,255,255,.2)}
+.logo .app{font-family:var(--title);font-weight:600;font-size:13px;color:var(--n400);letter-spacing:.02em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-family:var(--title);font-size:10px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.06em;padding:5px 10px;border-radius:var(--r100);
+  background:rgba(255,255,255,.08);color:var(--n400);white-space:nowrap}
+.chip.brand{background:rgba(237,26,87,.15);color:var(--club300)}
+
+/* ─── Nav de abas ─── */
+.navwrap{background:var(--surface);border-bottom:1.5px solid var(--border);position:sticky;top:60px;z-index:39}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0}
+.tab{font-family:var(--title);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  border:1.5px solid var(--border);background:var(--surface);color:var(--tx2);border-radius:var(--r200);
+  padding:8px 16px;cursor:pointer;white-space:nowrap;transition:none}
+.tab:hover{border-color:var(--border-2)}
+.tab[aria-selected=true]{background:var(--n900);color:var(--tx-light);border-color:var(--n900)}
+.tab:focus-visible{outline:2px solid var(--club500);outline-offset:2px}
+
+main{padding:24px 0 80px}
+.panel[hidden]{display:none}
+
+/* ─── Section label (assinatura KZ) ─── */
+.slabel{display:flex;align-items:center;gap:8px;font-family:var(--title);font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.09em;color:var(--tx1);
+  padding-bottom:8px;border-bottom:1.5px solid var(--border);margin-bottom:16px}
+.slabel::before{content:'';width:3px;height:14px;background:var(--club500);border-radius:2px;flex:none}
+.slabel .r{margin-left:auto;font-weight:600;color:var(--tx3);letter-spacing:.06em}
+h2{font-family:var(--title);font-size:24px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
+.sub{font-size:14px;color:var(--tx2);line-height:1.55;margin-bottom:20px;max-width:88ch}
+
+/* ─── Pills de métrica ─── */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:24px}
+.kpi{background:var(--surface);border:1.5px solid var(--border);border-top:3px solid var(--n900);
+  border-radius:var(--r300);padding:16px;box-shadow:var(--sh-card)}
+.kpi.b{border-top-color:var(--club500)} .kpi.g{border-top-color:var(--gr600)}
+.kpi.a{border-top-color:var(--am600)}   .kpi.i{border-top-color:var(--bl600)}
+.kpi .k{font-family:var(--title);font-size:10px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--tx3);margin-bottom:10px;line-height:1.3}
+.kpi .v{font-family:var(--title);font-size:26px;font-weight:700;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi .n{font-size:11px;color:var(--tx3);margin-top:6px;line-height:1.4}
+
+/* ─── Cards ─── */
+.card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r300);
+  padding:20px;box-shadow:var(--sh-card);margin-bottom:20px}
+.card h3{font-family:var(--title);font-size:13px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--tx1);margin-bottom:6px}
+.chint{font-size:12px;color:var(--tx3);line-height:1.5;margin-bottom:18px;max-width:62ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid2>.card{margin-bottom:0}
+
+.statusbar{display:flex;height:52px;border-radius:var(--r200);overflow:hidden;gap:2px}
+.statusbar .sg{display:flex;flex-direction:column;justify-content:center;padding:0 12px;min-width:0}
+.statusbar .sg b{font-family:var(--title);font-size:13px;font-weight:700;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.statusbar .sg span{font-family:var(--title);font-size:9px;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+
+/* barra construir/manter */
+.bar{display:flex;height:48px;border-radius:var(--r200);overflow:hidden}
+.bar .s{display:flex;align-items:center;padding:0 16px;font-family:var(--title);font-size:11px;
+  font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.s-b{background:var(--n900);color:var(--tx-light)}
+.s-r{background:var(--club500);color:#fff;justify-content:flex-end}
+.bar{border:1.5px solid var(--border)}
+
+/* ─── Toolbar ─── */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+input[type=search],select{font-family:var(--body);font-size:14px;color:var(--tx1);
+  border:1px solid var(--n500);border-radius:var(--r200);padding:9px 12px;background:var(--surface)}
+input[type=search]{min-width:240px;flex:1}
+input::placeholder{color:var(--tx3)}
+input:focus,select:focus{outline:none;border-color:var(--n900);box-shadow:0 0 0 2px rgba(30,30,31,.08)}
+.btn{font-family:var(--title);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  border:1.5px solid var(--border);background:var(--surface);color:var(--tx2);
+  border-radius:var(--r200);padding:9px 16px;cursor:pointer}
+.btn:hover{border-color:var(--border-2)}
+.btn[aria-pressed=true]{background:var(--n900);color:var(--tx-light);border-color:var(--n900)}
+.btn.brand{background:var(--club500);color:#fff;border-color:var(--club500)}
+.btn.brand:hover{background:var(--club600);border-color:var(--club600)}
+.cnt{font-family:var(--title);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--tx3);margin-left:auto;white-space:nowrap}
+
+/* ─── Tabelas ─── */
+.tscroll{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r300);
+  overflow:auto;box-shadow:var(--sh-card);max-height:72vh}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+th{font-family:var(--title);font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  text-align:left;padding:12px;color:var(--tx3);white-space:nowrap;background:var(--surface-2);
+  border-bottom:1.5px solid var(--border);position:sticky;top:0;z-index:2;cursor:pointer;user-select:none}
+th:hover{color:var(--tx1)}
+th.num{text-align:right}
+th[data-sorted]{color:var(--club500)}
+th[data-sorted]::after{content:' ▲';font-size:8px}
+th[data-sorted=desc]::after{content:' ▼'}
+td{padding:11px 12px;border-bottom:1px solid var(--n200);vertical-align:top;color:var(--tx2)}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:hover td{background:var(--surface-2)}
+tr.clickable{cursor:pointer}
+.name{font-weight:600;color:var(--tx1);line-height:1.35}
+.dim{font-size:11px;color:var(--tx3);margin-top:3px;font-variant-numeric:tabular-nums}
+.id{font-variant-numeric:tabular-nums;font-size:12px;color:var(--tx3)}
+
+/* ─── Badges semânticos KZ ─── */
+.bd{display:inline-block;font-family:var(--title);font-size:10px;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;padding:3px 8px;border-radius:var(--r100);white-space:nowrap;border:1px solid}
+.bd-n{background:var(--n100);border-color:var(--n400);color:var(--n900)}
+.bd-g{background:var(--gr100);border-color:var(--gr200);color:var(--gr700)}
+.bd-a{background:var(--am100);border-color:var(--am200);color:var(--am700)}
+.bd-r{background:var(--rd100);border-color:var(--rd200);color:var(--rd700)}
+.bd-b{background:var(--bl100);border-color:var(--bl200);color:var(--bl700)}
+.bd-p{background:var(--pu100);border-color:var(--pu200);color:var(--pu700)}
+.bd-brand{background:var(--n900);border-color:var(--n900);color:#fff}
+
+.mb{height:5px;background:var(--n200);border-radius:var(--rfull);overflow:hidden;min-width:64px;margin-top:5px}
+.mb i{display:block;height:100%;background:var(--n900);border-radius:var(--rfull)}
+
+/* ─── Bloco de alerta KZ ─── */
+.alert{background:var(--am50);border:1px solid var(--am200);border-left:4px solid var(--am600);
+  border-radius:0 var(--r300) var(--r300) 0;padding:14px 18px;margin-bottom:20px;max-width:96ch}
+.alert .t{font-family:var(--title);font-size:11px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.07em;color:var(--am700);margin-bottom:6px}
+.alert p{font-size:13px;line-height:1.55;color:var(--am900)}
+
+/* ─── Drawer ─── */
+.scrim{position:fixed;inset:0;background:rgba(5,5,5,.5);z-index:60}
+.scrim[hidden]{display:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(900px,100%);background:var(--bg);z-index:61;
+  overflow-y:auto;box-shadow:var(--sh-hero)}
+.drawer[hidden]{display:none}
+.dhead{position:sticky;top:0;background:var(--brand-surface);padding:20px 24px;z-index:2;
+  display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.dhead .eb{font-family:var(--title);font-size:10px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.09em;color:var(--club300);margin-bottom:6px}
+.dhead h3{font-family:var(--title);font-size:19px;font-weight:700;color:var(--tx-light);line-height:1.3}
+.dhead .ds{font-size:11px;color:var(--n500);margin-top:6px;font-variant-numeric:tabular-nums}
+.close{border:none;background:rgba(255,255,255,.1);color:#fff;border-radius:var(--rfull);
+  width:36px;height:36px;font-size:15px;cursor:pointer;flex:none;font-family:var(--body)}
+.close:hover{background:rgba(255,255,255,.18)}
+.dbody{padding:20px 24px 64px}
+.dstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.dstats>div{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r300);
+  padding:14px;box-shadow:var(--sh-card)}
+.dstats .k{font-family:var(--title);font-size:9px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--tx3);margin-bottom:8px}
+.dstats .v{font-family:var(--title);font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* ─── Gráficos ─── */
+svg{display:block;width:100%;height:auto;overflow:visible}
+.axis{stroke:var(--n300);stroke-width:1}
+.axis-s{stroke:var(--n400);stroke-width:1}
+.glabel{font-family:'Nunito Sans',sans-serif;font-size:9px;fill:var(--tx3);font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap}
+.legend span{font-family:var(--title);font-size:10px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.05em;color:var(--tx3);display:flex;align-items:center;gap:7px}
+.legend i{width:11px;height:11px;border-radius:3px;display:block}
+
+.empty{padding:40px;text-align:center;color:var(--tx3)}
+footer{border-top:1.5px solid var(--border);margin-top:32px;padding:20px 0 40px}
+.fbar{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+.fbar .l{display:flex;align-items:center;gap:8px}
+.fbar .mk{width:14px;height:14px;border-radius:3px;
+  background:linear-gradient(135deg,var(--club500),var(--club600))}
+.fbar span{font-family:var(--title);font-size:10px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.07em;color:var(--tx3)}
+
+#boot{position:fixed;inset:0;background:var(--bg);z-index:200;display:flex;
+  align-items:center;justify-content:center;flex-direction:column;gap:16px;text-align:center;padding:24px}
+#boot[hidden]{display:none}
+#boot .mk{width:34px;height:34px;border-radius:var(--r200);
+  background:linear-gradient(135deg,var(--club500),var(--club600))}
+#boot h1{font-family:var(--title);font-size:16px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+#boot p{font-size:14px;color:var(--tx2);max-width:52ch;line-height:1.55}
+#boot code{font-family:ui-monospace,monospace;font-size:12px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--r100);padding:2px 6px;word-break:break-all}
+#boot .err{color:var(--rd700)}
+#boot button{margin-top:4px}
+.stale{background:var(--am50);border:1px solid var(--am200);border-left:4px solid var(--am600);
+  border-radius:0 var(--r300) var(--r300) 0;padding:12px 16px;margin-bottom:16px;
+  font-size:13px;color:var(--am900);line-height:1.5}
+.stale[hidden]{display:none}
+
+@media (max-width:1180px){.kpis{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr}}
+@media (max-width:768px){.wrap{padding:0 16px}.kpis{grid-template-columns:repeat(2,1fr)}
+  .dstats{grid-template-columns:repeat(2,1fr)}.navwrap{top:60px}}
+@media (max-width:480px){.kpis{grid-template-columns:1fr}.chips .chip:not(.brand){display:none}}
+</style>
+</head>
+<body>
+
+<div id="boot">
+  <div class="mk"></div>
+  <h1>Carregando custeio</h1>
+  <p id="bootMsg">Buscando a última extração…</p>
+</div>
+
+<div class="topbar"><div class="wrap"><div class="tbar">
+  <div class="logo">
+    <span class="mark"></span><span class="wm">Ybera Group</span>
+    <span class="div"></span><span class="app">Custeio · Vertical Clube</span>
+  </div>
+  <div class="chips">
+    <span class="chip">André · Agile Master</span>
+    <span class="chip" id="chSp"></span>
+    <span class="chip" id="chVer"></span>
+    <span class="chip brand">Exercício 2026</span>
+  </div>
+</div></div></div>
+
+<div class="navwrap"><div class="wrap"><div class="tabs" role="tablist">
+  <button class="tab" role="tab" aria-selected="true"  data-p="painel">Painel</button>
+  <button class="tab" role="tab" aria-selected="false" data-p="ini">Iniciativas</button>
+  <button class="tab" role="tab" aria-selected="false" data-p="sprints">Sprints</button>
+  <button class="tab" role="tab" aria-selected="false" data-p="est">Estimativa</button>
+  <button class="tab" role="tab" aria-selected="false" data-p="pes">Pessoas</button>
+  <button class="tab" role="tab" aria-selected="false" data-p="itens">Itens</button>
+</div></div></div>
+
+<main class="wrap">
+
+<!-- PAINEL -->
+<section class="panel" id="p-painel">
+  <div class="stale" id="stale" hidden></div>
+  <div class="slabel">Visão geral do exercício<span class="r" id="rGeral"></span></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="card">
+    <h3>O que aconteceu com o envelope</h3>
+    <p class="chint">Situação de cada iniciativa no board, no fim do período. Operacional é sustentação e trabalho sem vínculo — não é iniciativa.</p>
+    <div class="statusbar" id="statusBar"></div>
+    <div class="legend" id="statusLeg"></div>
+  </div>
+  <div class="card">
+    <h3>Construir × Manter</h3>
+    <p class="chint">Corte por natureza do trabalho: capacidade nova contra manutenção do que já existe. Responde a uma pergunta diferente da faixa acima.</p>
+    <div class="bar"><div class="s s-b" id="segB"></div><div class="s s-r" id="segR"></div></div>
+  </div>
+  <div class="slabel">Comportamento por período</div>
+  <div class="grid2">
+    <div class="card"><h3>Manter — fatia do envelope por sprint</h3>
+      <p class="chint">O envelope total é o mesmo em toda sprint por premissa do modelo. O que varia — e é o dado real — é quanto dele foi consumido mantendo o que já existe.</p>
+      <div id="cPctNP"></div>
+      <div class="legend"><span><i style="background:var(--club300)"></i>Abaixo da média</span>
+        <span><i style="background:var(--club600)"></i>Acima da média</span>
+        <span><i style="background:var(--n400)"></i>Média do ano</span></div></div>
+    <div class="card"><h3>Esforço apontado por sprint · horas</h3>
+      <p class="chint">Volume de horas registradas, separado entre construir e manter. Diferente do custo, aqui a variação entre sprints é real.</p>
+      <div id="cHoras"></div>
+      <div class="legend"><span><i style="background:var(--n900)"></i>Construir</span>
+        <span><i style="background:var(--club300)"></i>Manter</span></div></div>
+  </div>
+  <div class="card"><h3>Horas apontadas × capacidade paga</h3>
+    <div id="cCobertura"></div>
+    <div class="legend"><span><i style="background:var(--n900)"></i>Horas apontadas</span>
+      <span><i style="background:var(--club300)"></i>Abaixo de 50% da capacidade</span>
+      <span><i style="background:var(--n300)"></i>Capacidade dos apontadores</span></div></div>
+</section>
+
+<!-- INICIATIVAS -->
+<section class="panel" id="p-ini" hidden>
+  <h2>Iniciativas</h2>
+  <p class="sub">Custo acumulado por iniciativa em 2026. Clique em qualquer linha para abrir os itens que compõem o custo.</p>
+  <div class="slabel">Filtros</div>
+  <div class="tools">
+    <input type="search" id="qi" placeholder="Buscar por nome ou código">
+    <select id="fTipo"><option value="">Todos os tipos</option></select>
+    <select id="fStatus"><option value="">Todas as situações</option></select>
+    <select id="fSprint"><option value="">Todas as sprints</option></select>
+    <button class="btn brand" id="csvIni">Exportar CSV</button>
+    <span class="cnt" id="cIni"></span>
+  </div>
+  <div class="tscroll"><table id="tIni">
+    <thead><tr>
+      <th data-s="c">Código</th><th data-s="n">Iniciativa</th><th data-s="tp">Tipo</th><th data-s="st">Situação</th>
+      <th class="num" data-s="s">Sprints</th><th class="num" data-s="i">Itens</th>
+      <th class="num" data-s="e">Estim.</th><th class="num" data-s="h">Real</th>
+      <th class="num" data-s="d">Desvio</th><th class="num" data-s="v">Custo</th>
+      <th class="num" data-s="ap">Apontado</th><th class="num" data-s="pc">% do total</th>
+    </tr></thead><tbody></tbody></table></div>
+</section>
+
+<!-- SPRINTS -->
+<section class="panel" id="p-sprints" hidden>
+  <h2>Sprints</h2>
+  <p class="sub">Envelope, esforço e divisão entre planejado e não planejado, período a período.
+    O envelope é o mesmo em todas as sprints — premissa de proxy do modelo, não um dado apurado por período.</p>
+  <div class="tools"><button class="btn brand" id="csvSp">Exportar CSV</button><span class="cnt" id="cSp"></span></div>
+  <div class="tscroll"><table id="tSp">
+    <thead><tr>
+      <th data-s="s">Sprint</th><th class="num" data-s="i">Itens</th>
+      <th class="num" data-s="h">Horas</th><th class="num" data-s="hp">Plan.</th>
+      <th class="num" data-s="hn">Não plan.</th><th class="num" data-s="pn">% NP</th>
+      <th class="num" data-s="ep">Estim. plan.</th><th class="num" data-s="ad">Aderência</th>
+      <th class="num" data-s="evp">Envelope plan.</th><th class="num" data-s="evn">Envelope NP</th>
+    </tr></thead><tbody></tbody></table></div>
+</section>
+
+<!-- ESTIMATIVA -->
+<section class="panel" id="p-est" hidden>
+  <h2>Qualidade da estimativa</h2>
+  <p class="sub">A partir da v7 o custo é distribuído pelas <strong>horas efetivamente registradas</strong> — a estimativa
+    entra só como substituto onde o apontamento faltou. O desvio abaixo é diagnóstico de planejamento, não afeta mais o rateio.</p>
+  <div class="kpis" id="kEst"></div>
+  <div class="card"><h3>Estimado × real por iniciativa · horas</h3>
+    <div id="cScatter"></div>
+    <div class="legend"><span><i style="background:var(--n400)"></i>Aderência perfeita</span>
+      <span><i style="background:var(--n900)"></i>Dentro de ±25%</span>
+      <span><i style="background:var(--club500)"></i>Fora de ±25% · área ∝ custo</span></div></div>
+  <div class="slabel">Iniciativas com desvio relevante</div>
+  <div class="tools">
+    <button class="btn" id="dvAcima" aria-pressed="true">Estourou</button>
+    <button class="btn" id="dvAbaixo" aria-pressed="false">Sobrou</button>
+    <span class="cnt" id="cDv"></span>
+  </div>
+  <div class="tscroll"><table id="tDv">
+    <thead><tr><th>Iniciativa</th><th class="num">Estim.</th><th class="num">Real</th>
+      <th class="num">Desvio</th><th class="num">Horas Δ</th><th class="num">Custo</th></tr></thead>
+    <tbody></tbody></table></div>
+</section>
+
+<!-- PESSOAS -->
+<section class="panel" id="p-pes" hidden>
+  <h2>Pessoas</h2>
+  <div class="alert"><div class="t">Leitura de capacidade, não de produtividade</div>
+    <p>O custo aqui é o das iniciativas que a pessoa tocou, rateado por estimativa — não o que a pessoa custa,
+      nem uma medida de entrega. Escopo, senioridade e função mudam completamente o número. Serve para enxergar
+      cobertura de apontamento e distribuição de esforço entre construir e manter.</p></div>
+  <div class="tools">
+    <select id="pSprint"><option value="">Todas as sprints</option></select>
+    <button class="btn brand" id="csvPes">Exportar CSV</button>
+    <span class="cnt" id="cPes"></span>
+  </div>
+  <div class="tscroll"><table id="tPes">
+    <thead><tr>
+      <th data-s="r">Pessoa</th><th class="num" data-s="sp">Sprints</th>
+      <th class="num" data-s="i">Itens</th><th class="num" data-s="h">Horas</th>
+      <th class="num" data-s="hp">Construir</th><th class="num" data-s="hn">Manter</th>
+      <th class="num" data-s="pn">% manter</th><th class="num" data-s="v">Custo tocado</th>
+    </tr></thead><tbody></tbody></table></div>
+</section>
+
+<!-- ITENS -->
+<section class="panel" id="p-itens" hidden>
+  <h2>Itens</h2>
+  <p class="sub">Base completa. Uma linha por task ou bug, com o custo individual já rateado.</p>
+  <div class="tools">
+    <input type="search" id="qt" placeholder="Buscar por título, responsável ou ID">
+    <select id="tSprintF"><option value="">Todas as sprints</option></select>
+    <select id="tBalde"><option value="">Construir e manter</option>
+      <option value="Planejado">Só construir</option><option value="Não planejado">Só manter</option></select>
+    <button class="btn brand" id="csvIt">Exportar CSV</button>
+    <span class="cnt" id="cIt"></span>
+  </div>
+  <div class="tscroll"><table id="tIt">
+    <thead><tr>
+      <th data-s="id">ID</th><th data-s="t">Título</th><th data-s="tp">Tipo</th>
+      <th data-s="r">Responsável</th><th data-s="sp">Sprint</th><th data-s="c">Iniciativa</th>
+      <th data-s="b">Balde</th><th class="num" data-s="e">Estim.</th>
+      <th class="num" data-s="h">Real</th><th data-s="fo">Fonte</th><th class="num" data-s="v">Custo</th>
+    </tr></thead><tbody></tbody></table></div>
+  <button class="btn" id="itMore" style="margin:20px auto 0;display:block">Carregar mais 200</button>
+</section>
+
+<footer><div class="fbar">
+  <div class="l"><span class="mk"></span><span>Ybera Group · Time de Produto &amp; Agilidade</span></div>
+  <span id="fMeta"></span>
+  <span>Origem: Azure DevOps · apuração automática</span>
+</div></footer>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-modal="true" role="dialog">
+  <div class="dhead"><div><div class="eb">Detalhe da iniciativa</div>
+    <h3 id="dTitle"></h3><div class="ds" id="dSub"></div></div>
+    <button class="close" id="dClose" aria-label="Fechar">✕</button></div>
+  <div class="dbody">
+    <div class="dstats" id="dStats"></div>
+    <div class="slabel">Itens que compõem o custo</div>
+    <div class="tscroll"><table id="dTab">
+      <thead><tr><th>ID</th><th>Título</th><th>Responsável</th><th>Sprint</th>
+        <th>Estado</th><th class="num">Estim.</th><th class="num">Real</th><th>Fonte</th><th class="num">Custo</th></tr></thead>
+      <tbody></tbody></table></div>
+  </div>
+</aside>
+
+<script>
+// ─── origem do dado ───────────────────────────────────────────
+// Chama a própria origem. A função /api/custeio na Vercel guarda o
+// token do n8n em variável de ambiente e faz o proxy — assim o token
+// nunca aparece no código-fonte desta página, e não há CORS.
+// Rodando o arquivo local (file://), o fetch falha e o painel usa a
+// cópia embutida, avisando na tela.
+const ENDPOINT = '/api/custeio';
+// Sem cópia embutida por decisão de segurança: o repositório não guarda
+// custo por iniciativa nem horas por pessoa. Todo dado vem do webhook.
+const EMBUTIDO = null;
+
+let D, M;
+
+(async function boot(){
+  const msg = document.getElementById('bootMsg');
+  try {
+    const ctrl = new AbortController();
+    const t = setTimeout(()=>ctrl.abort(), 15000);
+    const res = await fetch(ENDPOINT, {signal: ctrl.signal, cache: 'no-store'});
+    clearTimeout(t);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const j = await res.json();
+    if (!j || !j.meta || !Array.isArray(j.ini)) throw new Error('payload em formato inesperado');
+    D = j;
+  } catch (e) {
+    D = EMBUTIDO;
+    if (!D || !D.meta) {
+      msg.innerHTML = '<span class="err">Não foi possível carregar os dados.</span><br><br>' +
+        String(e.message) + '<br><br>Endpoint: <code>' + ENDPOINT + '</code><br><br>' +
+        'Verifique se as variáveis N8N_CUSTEIO_URL e N8N_CUSTEIO_TOKEN estão ' +
+        'configuradas na Vercel e se o workflow do n8n está ativo.';
+      return;
+    }
+    window.__falhou = String(e.message);
+  }
+  M = D.meta;
+  document.getElementById('boot').hidden = true;
+  try { iniciar(); } catch (e) {
+    document.getElementById('boot').hidden = false;
+    msg.innerHTML = '<span class="err">Erro ao montar o painel.</span><br><br>' + String(e.message);
+    throw e;
+  }
+})();
+
+function iniciar(){
+const nf=(n,d=0)=>Number(n).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const brl=n=>'R$ '+nf(n);
+const mil=n=>'R$ '+nf(Math.round(n/1000))+'k';
+const pct=n=>nf(n,1)+'%';
+const desvio=d=>d.e>0?(d.h-d.e)/d.e:null;
+const bdDesvio=dv=>dv===null?'<span class="bd bd-n">sem estim.</span>'
+  :`<span class="bd ${Math.abs(dv)<=.10?'bd-g':Math.abs(dv)<=.25?'bd-a':'bd-r'}">${dv>0?'+':''}${nf(dv*100,0)}%</span>`;
+
+const INI=D.ini.filter(d=>d.c!=='SUSTENTACAO');
+document.getElementById('chSp').textContent=M.sprints+' sprints fechadas';
+document.getElementById('chVer').textContent='Modelo '+M.versao+' · '+M.extraido;
+document.getElementById('fMeta').textContent=nf(M.itens)+' itens · '+nf(D.ini.length)+' iniciativas · '+M.sprints+' sprints';
+
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',String(x===t)));
+  document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!=='p-'+t.dataset.p);
+  window.scrollTo({top:0});
+}));
+
+/* ── painel ── */
+const horasTotal=D.sprints.reduce((s,x)=>s+x.h,0);
+const capacidade=M.horasApontadores*M.sprints;
+const cobertura=horasTotal/capacidade;
+const estTotal=INI.reduce((s,d)=>s+d.e,0), realTotal=INI.reduce((s,d)=>s+d.h,0);
+const kpi=(k,v,n,cls='')=>`<div class="kpi ${cls}"><div class="k">${k}</div><div class="v">${v}</div><div class="n">${n||''}</div></div>`;
+document.getElementById('rGeral').textContent=M.sprints+' sprints · '+brl(M.total);
+document.getElementById('kpis').innerHTML=
+  kpi('Custo acumulado',brl(M.total),M.sprints+' sprints fechadas')+
+  kpi('Virou entrega',mil(M.entregue),pct(M.entregue/M.total*100)+' do envelope','g')+
+  kpi('Em obra',mil(M.andamento),pct(M.andamento/M.total*100)+' ainda não entregue','i')+
+  kpi('Abandonado',mil(M.abandonado),pct(M.abandonado/M.total*100)+' em iniciativa removida','b')+
+  kpi('Custo apoiado em registro',pct(M.pctApontado),'restante usa estimativa como substituto','g')+
+  kpi('Custo por hora paga','R$ '+nf(M.custoHora,2),M.fte+' FTE · '+nf(M.horasPagas)+'h por sprint','a');
+
+// faixa de situação
+const STATUS=[
+  {k:'Entregue',    v:M.entregue,    bg:'var(--gr600)',  fg:'#fff'},
+  {k:'Em andamento',v:M.andamento,   bg:'var(--bl600)',  fg:'#fff'},
+  {k:'Operacional', v:M.operacional, bg:'var(--n400)',   fg:'var(--n900)'},
+  {k:'Abandonada',  v:M.abandonado,  bg:'var(--club500)',fg:'#fff'},
+  {k:'Travada',     v:M.travado,     bg:'var(--am600)',  fg:'#fff'},
+];
+STATUS.sort((a,b)=>b.v-a.v);   // do maior para o menor
+document.getElementById('statusBar').innerHTML=STATUS.map(x=>{
+  const p=x.v/M.total*100;
+  // faixa estreita não comporta rótulo legível — cor sólida, valor na legenda
+  const dentro = p>=6 ? `<b>${mil(x.v)}</b><span>${x.k}</span>` : '';
+  return `<div class="sg" style="flex:${x.v};background:${x.bg};color:${x.fg}"
+       title="${x.k} — ${brl(x.v)} (${pct(p)})">${dentro}</div>`;}).join('');
+document.getElementById('statusLeg').innerHTML=STATUS.map(x=>
+  `<span><i style="background:${x.bg}"></i>${x.k} · ${mil(x.v)} · ${pct(x.v/M.total*100)}</span>`).join('');
+
+const pr=M.run/M.total, sb=document.getElementById('segB'), sr=document.getElementById('segR');
+sb.style.width=((1-pr)*100)+'%'; sr.style.width=(pr*100)+'%';
+sb.textContent='Construir · '+mil(M.build)+' · '+pct((1-pr)*100);
+sr.textContent=mil(M.run)+' · '+pct(pr*100)+' · Manter';
+
+function barrasPct(){
+  const S=D.sprints,W=660,H=210,pl=38,pb=30,pt=26;
+  const media=S.reduce((a,x)=>a+x.pn,0)/S.length;
+  const max=Math.ceil(Math.max(...S.map(x=>x.pn))/10)*10+10;
+  const slot=(W-pl-6)/S.length, bw=slot*.62;
+  const Y=v=>H-pb-(H-pb-pt)*(v/max);
+  let g='';
+  for(let t=0;t<=max;t+=20)
+    g+=`<line class="axis" x1="${pl}" y1="${Y(t)}" x2="${W}" y2="${Y(t)}"/>
+        <text class="glabel" x="${pl-7}" y="${Y(t)+3}" text-anchor="end">${t}%</text>`;
+  S.forEach((x,i)=>{
+    const cx=pl+slot*i+slot/2, y=Y(x.pn), acima=x.pn>media;
+    g+=`<rect x="${cx-bw/2}" y="${y}" width="${bw}" height="${H-pb-y}" rx="3"
+          fill="${acima?'var(--club600)':'var(--club300)'}">
+        <title>${x.s} — ${nf(x.pn,1)}% · ${brl(x.evn)}</title></rect>
+        <text class="glabel" x="${cx}" y="${y-6}" text-anchor="middle"
+          fill="${acima?'var(--club600)':'var(--tx3)'}" style="font-weight:600">${nf(x.pn,0)}</text>
+        <text class="glabel" x="${cx}" y="${H-pb+15}" text-anchor="middle">${x.s.replace('Sprint ','')}</text>`;});
+  g+=`<line x1="${pl}" y1="${Y(media)}" x2="${W}" y2="${Y(media)}" stroke="var(--n400)"
+        stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text class="glabel" x="${W}" y="${Y(media)-7}" text-anchor="end" style="font-weight:600">média ${nf(media,1)}%</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+}
+document.getElementById('cPctNP').innerHTML=barrasPct();
+
+function barrasHoras(){
+  const S=D.sprints,W=660,H=210,pl=42,pb=30,pt=26;
+  const max=Math.ceil(Math.max(...S.map(x=>x.h))/100)*100;
+  const slot=(W-pl-6)/S.length, bw=slot*.62;
+  const Y=v=>H-pb-(H-pb-pt)*(v/max);
+  let g='';
+  for(let t=0;t<=max;t+=200)
+    g+=`<line class="axis" x1="${pl}" y1="${Y(t)}" x2="${W}" y2="${Y(t)}"/>
+        <text class="glabel" x="${pl-7}" y="${Y(t)+3}" text-anchor="end">${t}h</text>`;
+  S.forEach((x,i)=>{
+    const cx=pl+slot*i+slot/2, yT=Y(x.h), yP=Y(x.hp);
+    g+=`<rect x="${cx-bw/2}" y="${yT}" width="${bw}" height="${yP-yT}" rx="3" fill="var(--club300)">
+          <title>${x.s} — manter ${nf(x.hn,1)}h</title></rect>
+        <rect x="${cx-bw/2}" y="${yP}" width="${bw}" height="${H-pb-yP}" rx="3" fill="var(--n900)">
+          <title>${x.s} — construir ${nf(x.hp,1)}h</title></rect>
+        <text class="glabel" x="${cx}" y="${yT-6}" text-anchor="middle" style="font-weight:600">${nf(x.h,0)}</text>
+        <text class="glabel" x="${cx}" y="${H-pb+15}" text-anchor="middle">${x.s.replace('Sprint ','')}</text>`;});
+  return `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+}
+document.getElementById('cHoras').innerHTML=barrasHoras();
+
+function barrasCob(){
+  const W=1360,H=180,pl=50,pb=28,pt=14;
+  const cap=M.horasApontadores, max=Math.max(cap,...D.sprints.map(s=>s.h));
+  const bw=(W-pl-8)/D.sprints.length;
+  let g='';
+  D.sprints.forEach((s,i)=>{
+    const w=bw*.62,x=pl+i*bw+(bw-w)/2;
+    const hc=(H-pb-pt)*(cap/max), hh=(H-pb-pt)*(s.h/max);
+    const baixo=s.h/cap<.5;
+    g+=`<rect x="${x}" y="${H-pb-hc}" width="${w}" height="${hc}" fill="var(--n300)" rx="3"/>
+        <rect x="${x}" y="${H-pb-hh}" width="${w}" height="${hh}" rx="3"
+          fill="${baixo?'var(--club300)':'var(--n900)'}"><title>${s.s} — ${nf(s.h,1)}h de ${nf(cap)}h</title></rect>
+        <text class="glabel" x="${x+w/2}" y="${H-pb+14}" text-anchor="middle">${s.s.replace('Sprint ','')}</text>
+        <text class="glabel" x="${x+w/2}" y="${H-pb-hh-6}" text-anchor="middle"
+          fill="${baixo?'var(--club600)':'var(--tx3)'}">${nf(s.h/cap*100,0)}%</text>`;});
+  g+=`<text class="glabel" x="${pl-8}" y="${H-pb-(H-pb-pt)*(cap/max)+3}" text-anchor="end">${nf(cap)}h</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+}
+document.getElementById('cCobertura').innerHTML=barrasCob();
+
+/* ── ordenação ── */
+function ordenavel(tabela,getLista,desenha,padrao){
+  let campo=padrao,dir='desc';
+  const ths=tabela.querySelectorAll('th[data-s]');
+  function run(){
+    const l=getLista().slice();
+    l.sort((a,b)=>{const x=a[campo],y=b[campo];
+      const c=(typeof x==='string'||typeof y==='string')
+        ?String(x??'').localeCompare(String(y??''),'pt-BR'):(Number(x??0)-Number(y??0));
+      return dir==='asc'?c:-c;});
+    ths.forEach(t=>{t.removeAttribute('data-sorted');
+      if(t.dataset.s===campo)t.setAttribute('data-sorted',dir);});
+    desenha(l);
+  }
+  ths.forEach(t=>t.addEventListener('click',()=>{
+    if(campo===t.dataset.s)dir=dir==='desc'?'asc':'desc'; else{campo=t.dataset.s;dir='desc';}
+    run();}));
+  return run;
+}
+function csv(nome,linhas){
+  const b=new Blob(['\uFEFF'+linhas.map(r=>r.map(c=>{const s=String(c??'');
+    return /[";\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}).join(';')).join('\n')],
+    {type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome;a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* ── iniciativas ── */
+const iniCalc=D.ini.map(d=>({...d,d:desvio(d)===null?-99:desvio(d)*100,
+  ch:d.e>0?d.v/d.e:0,pc:d.v/M.total*100}));
+const tipos=[...new Set(iniCalc.map(d=>d.tp))].sort();
+document.getElementById('fTipo').innerHTML+=tipos.map(t=>`<option>${t}</option>`).join('');
+['fSprint','pSprint','tSprintF'].forEach(id=>document.getElementById(id).innerHTML+=
+  D.sprints.map(s=>`<option>${s.s}</option>`).join(''));
+const bdTipo=tp=>tp==='Feature'?'bd-b':tp==='PBI órfão'?'bd-p':'bd-brand';
+const bdStatus=st=>({'Entregue':'bd-g','Em andamento':'bd-b','Abandonada':'bd-r',
+  'Travada':'bd-a','Operacional':'bd-n'})[st]||'bd-n';
+const statusAll=[...new Set(iniCalc.map(d=>d.st))].filter(Boolean).sort();
+document.getElementById('fStatus').innerHTML+=statusAll.map(x=>`<option>${x}</option>`).join('');
+
+function listaIni(){
+  const q=document.getElementById('qi').value.trim().toLowerCase();
+  const tp=document.getElementById('fTipo').value,sp=document.getElementById('fSprint').value;
+  const st=document.getElementById('fStatus').value;
+  return iniCalc.filter(d=>(!q||d.n.toLowerCase().includes(q)||d.c.toLowerCase().includes(q))
+    &&(!tp||d.tp===tp)&&(!st||d.st===st)&&(!sp||(d.per||'').includes(sp)));
+}
+const tbIni=document.querySelector('#tIni tbody');
+function drawIni(l){
+  document.getElementById('cIni').textContent=l.length+' iniciativas · '+brl(l.reduce((s,d)=>s+d.v,0));
+  const maxPc=Math.max(...l.map(x=>x.pc),1);
+  tbIni.innerHTML=l.length?l.map(d=>`<tr class="clickable" data-c="${d.c}">
+    <td class="id">${d.c}</td>
+    <td><div class="name">${d.n}</div><div class="dim">${d.per}</div></td>
+    <td><span class="bd ${bdTipo(d.tp)}">${d.tp}</span></td>
+    <td><span class="bd ${bdStatus(d.st)}">${d.st}</span>${d.eb&&d.eb!=='Done'&&d.eb!=='Removed'?`<div class="dim">${d.eb}</div>`:''}</td>
+    <td class="num">${d.s}</td><td class="num">${nf(d.i)}</td>
+    <td class="num">${nf(d.e,1)}</td><td class="num">${nf(d.h,1)}</td>
+    <td class="num">${bdDesvio(desvio(d))}</td>
+    <td class="num" style="font-weight:700;color:var(--tx1)">${brl(d.v)}</td>
+    <td class="num">${d.ap>=99.9?'<span class="bd bd-g">100%</span>'
+      :d.ap>=80?'<span class="bd bd-a">'+nf(d.ap,0)+'%</span>'
+      :'<span class="bd bd-r">'+nf(d.ap,0)+'%</span>'}</td>
+    <td class="num">${nf(d.pc,1)}%<div class="mb"><i style="width:${Math.min(100,d.pc/maxPc*100)}%"></i></div></td>
+  </tr>`).join(''):'<tr><td colspan="12" class="empty">Nenhuma iniciativa com esses filtros.</td></tr>';
+  tbIni.querySelectorAll('tr[data-c]').forEach(tr=>tr.addEventListener('click',()=>abrir(tr.dataset.c)));
+}
+const runIni=ordenavel(document.getElementById('tIni'),listaIni,drawIni,'v');
+['qi','fTipo','fStatus','fSprint'].forEach(id=>document.getElementById(id).addEventListener('input',runIni));
+document.getElementById('csvIni').addEventListener('click',()=>csv('iniciativas.csv',
+  [['Codigo','Iniciativa','Tipo','Situacao','EstadoBruto','Sprints','Periodo','Itens','Estimativa','Real','EsforcoEfetivo','Desvio%','Custo','PctApontado','% do total'],
+   ...listaIni().map(d=>[d.c,d.n,d.tp,d.st,d.eb,d.s,d.per,d.i,d.e,d.h,d.ef,d.d===-99?'':nf(d.d,1),d.v,nf(d.ap,1),nf(d.pc,2)])]));
+runIni();
+
+/* ── drawer ── */
+const scrim=document.getElementById('scrim'),drawer=document.getElementById('drawer');
+function fechar(){scrim.hidden=true;drawer.hidden=true;document.body.style.overflow='';}
+scrim.addEventListener('click',fechar);
+document.getElementById('dClose').addEventListener('click',fechar);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')fechar();});
+const bdEstado=st=>/done|closed|encerr/i.test(st)?'bd-g':/active|doing|progress/i.test(st)?'bd-b':'bd-n';
+function abrir(cod){
+  const ini=D.ini.find(d=>d.c===cod);
+  const its=D.itens.filter(d=>d.c===cod).sort((a,b)=>b.v-a.v);
+  const dv=desvio(ini), pessoas=new Set(its.map(d=>d.r)).size;
+  document.getElementById('dTitle').textContent=ini.n;
+  document.getElementById('dSub').textContent=cod+' · '+ini.tp+' · '+ini.per;
+  document.getElementById('dStats').innerHTML=
+    `<div><div class="k">Custo</div><div class="v">${brl(ini.v)}</div></div>
+     <div><div class="k">Estim. × real</div><div class="v">${nf(ini.e,0)}h · ${nf(ini.h,0)}h</div></div>
+     <div><div class="k">Desvio</div><div class="v">${dv===null?'—':(dv>0?'+':'')+nf(dv*100,0)+'%'}</div></div>
+     <div><div class="k">Situação</div><div class="v" style="font-size:16px">
+       <span class="bd ${bdStatus(ini.st)}">${ini.st}</span>
+       <div class="dim" style="margin-top:6px">${nf(ini.ap,0)}% apontado · ${pessoas} pessoas</div></div></div>`;
+  document.querySelector('#dTab tbody').innerHTML=its.map(d=>`<tr>
+    <td class="id">${d.id}</td><td>${d.t}</td><td>${d.r}</td><td class="id">${d.sp}</td>
+    <td><span class="bd ${bdEstado(d.st)}">${d.st}</span></td>
+    <td class="num">${nf(d.e,1)}</td><td class="num">${nf(d.h,1)}</td>
+    <td><span class="bd ${d.fo==='apontado'?'bd-g':'bd-a'}">${d.fo}</span></td>
+    <td class="num" style="font-weight:600;color:var(--tx1)">${brl(d.v)}</td></tr>`).join('');
+  scrim.hidden=false;drawer.hidden=false;drawer.scrollTop=0;document.body.style.overflow='hidden';
+}
+
+/* ── sprints ── */
+const spCalc=D.sprints.map(s=>({...s,ad:s.ep>0?(1-Math.abs(s.hp-s.ep)/s.ep)*100:0}));
+function drawSp(l){
+  document.getElementById('cSp').textContent=l.length+' sprints';
+  document.querySelector('#tSp tbody').innerHTML=l.map(s=>`<tr>
+    <td class="name">${s.s}</td><td class="num">${nf(s.i)}</td>
+    <td class="num">${nf(s.h,1)}</td><td class="num">${nf(s.hp,1)}</td><td class="num">${nf(s.hn,1)}</td>
+    <td class="num"><span class="bd ${s.pn<=30?'bd-g':s.pn<=40?'bd-a':'bd-r'}">${nf(s.pn,1)}%</span></td>
+    <td class="num">${nf(s.ep,1)}</td><td class="num">${nf(s.ad,0)}%</td>
+    <td class="num">${brl(s.evp)}</td><td class="num">${brl(s.evn)}</td></tr>`).join('');
+}
+const runSp=ordenavel(document.getElementById('tSp'),()=>spCalc,drawSp,'s');
+document.getElementById('csvSp').addEventListener('click',()=>csv('sprints.csv',
+  [['Sprint','Itens','Horas','Planejadas','NaoPlanejadas','PctNP','EstimPlan','Aderencia','EnvPlan','EnvNP'],
+   ...spCalc.map(s=>[s.s,s.i,s.h,s.hp,s.hn,s.pn,s.ep,nf(s.ad,1),s.evp,s.evn])]));
+runSp();
+
+/* ── estimativa ── */
+const comEst=INI.filter(d=>d.e>0);
+const dentro=comEst.filter(d=>Math.abs(desvio(d))<=.10);
+const estourou=comEst.filter(d=>desvio(d)>.10), sobrou=comEst.filter(d=>desvio(d)<-.10);
+const semEst=INI.filter(d=>d.e<=0);
+document.getElementById('kEst').innerHTML=
+  kpi('Com estimativa',nf(comEst.length)+' de '+nf(INI.length),pct(comEst.length/INI.length*100)+' das iniciativas','i')+
+  kpi('Dentro de ±10%',nf(dentro.length),pct(dentro.length/comEst.length*100)+' das estimadas','g')+
+  kpi('Estourou',nf(estourou.length),brl(estourou.reduce((s,d)=>s+d.v,0))+' em custo','a')+
+  kpi('Sobrou',nf(sobrou.length),brl(sobrou.reduce((s,d)=>s+d.v,0))+' em custo','i')+
+  kpi('Sem estimativa',nf(semEst.length),brl(semEst.reduce((s,d)=>s+d.v,0))+' rateado por horas','b')+
+  kpi('Desvio mediano',(()=>{const a=comEst.map(d=>desvio(d)).sort((x,y)=>x-y);
+    const m=a[Math.floor(a.length/2)];return (m>0?'+':'')+nf(m*100,1)+'%';})(),'entre as estimadas');
+
+function scatter(){
+  const W=1360,H=420,pl=54,pb=38,pt=14;
+  const max=Math.max(...comEst.map(d=>Math.max(d.e,d.h)))*1.05;
+  const X=v=>pl+(W-pl-16)*(v/max), Y=v=>H-pb-(H-pb-pt)*(v/max);
+  const maxV=Math.max(...comEst.map(d=>d.v));
+  let g=`<line class="axis-s" x1="${pl}" y1="${H-pb}" x2="${W}" y2="${H-pb}"/>
+         <line class="axis-s" x1="${pl}" y1="${pt}" x2="${pl}" y2="${H-pb}"/>
+         <line x1="${X(0)}" y1="${Y(0)}" x2="${X(max)}" y2="${Y(max)}" stroke="var(--n400)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  [0,.25,.5,.75,1].forEach(f=>{const v=max*f;
+    g+=`<text class="glabel" x="${pl-8}" y="${Y(v)+3}" text-anchor="end">${nf(v,0)}h</text>
+        <text class="glabel" x="${X(v)}" y="${H-pb+16}" text-anchor="middle">${nf(v,0)}h</text>`;});
+  g+=`<text class="glabel" x="${pl+6}" y="${pt+2}">real (h)</text>
+      <text class="glabel" x="${W-8}" y="${H-pb+32}" text-anchor="end">estimado (h)</text>`;
+  comEst.forEach(d=>{
+    const r=4+10*Math.sqrt(d.v/maxV), fora=Math.abs(desvio(d))>.25;
+    g+=`<circle cx="${X(d.e)}" cy="${Y(d.h)}" r="${r}" fill="${fora?'var(--club500)':'var(--n900)'}"
+        fill-opacity="${fora?'.85':'.7'}" stroke="${fora?'var(--club600)':'var(--n900)'}" stroke-width=".8">
+        <title>${d.n} — ${nf(d.e,0)}h est. · ${nf(d.h,0)}h real · ${brl(d.v)}</title></circle>`;});
+  return `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+}
+document.getElementById('cScatter').innerHTML=scatter();
+
+let dvModo='acima';
+function drawDv(){
+  const l=(dvModo==='acima'?estourou:sobrou).slice().sort((a,b)=>Math.abs(desvio(b))-Math.abs(desvio(a)));
+  document.getElementById('cDv').textContent=l.length+' iniciativas · '+brl(l.reduce((s,d)=>s+d.v,0));
+  document.querySelector('#tDv tbody').innerHTML=l.map(d=>`<tr>
+    <td><div class="name">${d.n}</div><div class="dim">${d.c} · ${d.i} itens · ${d.s} sprint(s)</div></td>
+    <td class="num">${nf(d.e,1)}</td><td class="num">${nf(d.h,1)}</td>
+    <td class="num">${bdDesvio(desvio(d))}</td>
+    <td class="num">${(d.h-d.e>0?'+':'')}${nf(d.h-d.e,1)}</td>
+    <td class="num" style="font-weight:600;color:var(--tx1)">${brl(d.v)}</td></tr>`).join('');
+}
+document.getElementById('dvAcima').addEventListener('click',()=>{dvModo='acima';
+  document.getElementById('dvAcima').setAttribute('aria-pressed','true');
+  document.getElementById('dvAbaixo').setAttribute('aria-pressed','false');drawDv();});
+document.getElementById('dvAbaixo').addEventListener('click',()=>{dvModo='abaixo';
+  document.getElementById('dvAbaixo').setAttribute('aria-pressed','true');
+  document.getElementById('dvAcima').setAttribute('aria-pressed','false');drawDv();});
+drawDv();
+
+/* ── pessoas ── */
+function listaPes(){
+  const sp=document.getElementById('pSprint').value;
+  const base=D.pessoas.filter(p=>!sp||p.sp===sp), m=new Map();
+  for(const p of base){
+    if(!m.has(p.r))m.set(p.r,{r:p.r,sprints:new Set(),i:0,h:0,hp:0,hn:0,v:0});
+    const a=m.get(p.r);a.sprints.add(p.sp);a.i+=p.i;a.h+=p.h;a.hp+=p.hp;a.hn+=p.hn;a.v+=p.v;}
+  return [...m.values()].map(a=>({r:a.r,sp:a.sprints.size,i:a.i,h:Math.round(a.h*10)/10,
+    hp:Math.round(a.hp*10)/10,hn:Math.round(a.hn*10)/10,pn:a.h>0?a.hn/a.h*100:0,v:a.v}));
+}
+function drawPes(l){
+  document.getElementById('cPes').textContent=l.length+' pessoas · '+nf(l.reduce((s,p)=>s+p.h,0),0)+'h';
+  const maxH=Math.max(...l.map(p=>p.h),1);
+  document.querySelector('#tPes tbody').innerHTML=l.map(p=>`<tr>
+    <td class="name">${p.r}</td><td class="num">${p.sp}</td><td class="num">${nf(p.i)}</td>
+    <td class="num">${nf(p.h,1)}<div class="mb"><i style="width:${p.h/maxH*100}%"></i></div></td>
+    <td class="num">${nf(p.hp,1)}</td><td class="num">${nf(p.hn,1)}</td>
+    <td class="num"><span class="bd ${p.pn<=35?'bd-g':p.pn<=55?'bd-a':'bd-r'}">${nf(p.pn,0)}%</span></td>
+    <td class="num" style="font-weight:600;color:var(--tx1)">${brl(p.v)}</td></tr>`).join('');
+}
+const runPes=ordenavel(document.getElementById('tPes'),listaPes,drawPes,'h');
+document.getElementById('pSprint').addEventListener('input',runPes);
+document.getElementById('csvPes').addEventListener('click',()=>csv('pessoas.csv',
+  [['Pessoa','Sprints','Itens','Horas','Construir','Manter','PctManter','CustoTocado'],
+   ...listaPes().map(p=>[p.r,p.sp,p.i,p.h,p.hp,p.hn,nf(p.pn,1),p.v])]));
+runPes();
+
+/* ── itens ── */
+const nomeIni=new Map(D.ini.map(d=>[d.c,d.n]));
+let itLim=200;
+function listaIt(){
+  const q=document.getElementById('qt').value.trim().toLowerCase();
+  const sp=document.getElementById('tSprintF').value,b=document.getElementById('tBalde').value;
+  return D.itens.filter(d=>(!q||d.t.toLowerCase().includes(q)||d.r.toLowerCase().includes(q)||String(d.id).includes(q))
+    &&(!sp||d.sp===sp)&&(!b||d.b===b));
+}
+function drawIt(l){
+  const v=l.slice(0,itLim);
+  document.getElementById('cIt').textContent='exibindo '+nf(v.length)+' de '+nf(l.length)+' · '+brl(l.reduce((s,d)=>s+d.v,0));
+  document.querySelector('#tIt tbody').innerHTML=v.map(d=>`<tr>
+    <td class="id">${d.id}</td><td style="max-width:320px;color:var(--tx1)">${d.t}</td>
+    <td><span class="bd ${d.tp==='Bug'?'bd-r':'bd-n'}">${d.tp}</span></td>
+    <td>${d.r}</td><td class="id">${d.sp}</td>
+    <td style="max-width:220px">${nomeIni.get(d.c)||d.c}</td>
+    <td><span class="bd ${d.b==='Planejado'?'bd-g':'bd-a'}">${d.b==='Planejado'?'construir':'manter'}</span></td>
+    <td class="num">${nf(d.e,1)}</td><td class="num">${nf(d.h,1)}</td>
+    <td><span class="bd ${d.fo==='apontado'?'bd-g':'bd-a'}">${d.fo}</span></td>
+    <td class="num" style="font-weight:600;color:var(--tx1)">${brl(d.v)}</td></tr>`).join('');
+  document.getElementById('itMore').style.display=v.length<l.length?'block':'none';
+}
+const runIt=ordenavel(document.getElementById('tIt'),listaIt,drawIt,'v');
+['qt','tSprintF','tBalde'].forEach(id=>document.getElementById(id)
+  .addEventListener('input',()=>{itLim=200;runIt();}));
+document.getElementById('itMore').addEventListener('click',()=>{itLim+=200;runIt();});
+document.getElementById('csvIt').addEventListener('click',()=>csv('itens.csv',
+  [['ID','Titulo','Tipo','Responsavel','Estado','Sprint','Codigo','Iniciativa','Balde','Estimativa','Horas','Fonte','Custo'],
+   ...listaIt().map(d=>[d.id,d.t,d.tp,d.r,d.st,d.sp,d.c,nomeIni.get(d.c)||'',d.b,d.e,d.h,d.fo,d.v])]));
+runIt();
+
+/* ── avisos de procedência ── */
+const avisos=[];
+if (window.__falhou) avisos.push('<strong>Exibindo cópia embutida.</strong> O endpoint não respondeu ('+window.__falhou+'). Os números podem estar desatualizados.');
+if (M.fecha && M.fecha!=='OK') avisos.push('<strong>Extração não fechou.</strong> FechaComDistribuido = '+M.fecha+'.');
+if (M.reconcilia && M.reconcilia!=='OK') avisos.push('<strong>Reconciliação com atenção.</strong> Normal enquanto a sprint corrente estiver aberta.');
+if (avisos.length){
+  const el=document.getElementById('stale'); el.innerHTML=avisos.join('<br>'); el.hidden=false;
+}
+} // fim de iniciar()
+</script>
+</body>
+</html>
